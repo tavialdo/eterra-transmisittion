@@ -1,0 +1,6 @@
+    RTC_WAKEUP #32: Alarm{e135258 type 0 origWhen 1798179300000 whenElapsed 26791707 py.tavialdo.nanduti}
+      operation=PendingIntent{9610fb1: PendingIntentRecord{501cc96 py.tavialdo.nanduti broadcastIntent}}
+    RTC_WAKEUP #38: Alarm{be44721 type 0 origWhen 1798201800000 whenElapsed 49291706 py.tavialdo.nanduti}
+      operation=PendingIntent{2648746: PendingIntentRecord{c291d07 py.tavialdo.nanduti broadcastIntent}}
+    RTC_WAKEUP #41: Alarm{5fdb959 type 0 origWhen 1798230600000 whenElapsed 78091707 py.tavialdo.nanduti}
+      operation=PendingIntent{f57391e: PendingIntentRecord{6bea5ff py.tavialdo.nanduti broadcastIntent}}
