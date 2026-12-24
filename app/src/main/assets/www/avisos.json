@@ -1,0 +1,412 @@
+{
+ "dias": [
+  {
+   "t": "El mapa: SCADA, EMS, ADMS y e-terra",
+   "o": "Ubicar cada pieza del sistema y entender dónde vive e-terratransmission dentro de la plataforma.",
+   "ep": "scada",
+   "img": "aviso_scada.webp"
+  },
+  {
+   "t": "Potencia en CA y sistema por unidad",
+   "o": "Volver a sentirte cómodo con P, Q, S, factor de potencia y valores en p.u.",
+   "ep": "pq",
+   "img": "aviso_pq.webp"
+  },
+  {
+   "t": "Modelando la red: barras, ramas y Ybus",
+   "o": "Entender qué elementos modela el software y cómo se convierten en ecuaciones.",
+   "ep": "modelo",
+   "img": "aviso_modelo.webp"
+  },
+  {
+   "t": "Flujo de potencia: el corazón de todo",
+   "o": "Entender qué resuelve un flujo de potencia y cómo lo resuelve PWRFLOW.",
+   "ep": "flujo",
+   "img": "aviso_flujo.webp"
+  },
+  {
+   "t": "El modelo de datos de e-terra",
+   "o": "Saber dónde viven el modelo y los resultados, y cómo se filtran por área.",
+   "ep": "secuencia",
+   "img": "aviso_secuencia.webp"
+  },
+  {
+   "t": "OLNETSEQ: la secuencia en tiempo real",
+   "o": "Operar la secuencia de red: iniciar, habilitar tareas, leer el log.",
+   "ep": "secuencia",
+   "img": "aviso_secuencia.webp"
+  },
+  {
+   "t": "RTNET I: topología, observabilidad y estimador",
+   "o": "Entender qué hace el estimador de estado y por qué todo depende de él.",
+   "ep": "estimador",
+   "img": "aviso_estimador.webp"
+  },
+  {
+   "t": "RTNET II: datos malos y mediciones",
+   "o": "Detectar y tratar mediciones erróneas como lo hace un analista.",
+   "ep": "mentira",
+   "img": "aviso_mentira.webp"
+  },
+  {
+   "t": "Alarmas de red y repaso de la semana",
+   "o": "Dominar las alarmas de RTNET y consolidar lo aprendido.",
+   "ep": "secuencia",
+   "img": "aviso_secuencia.webp"
+  },
+  {
+   "t": "Análisis de contingencias (RTCA)",
+   "o": "Saber cómo e-terra responde a “¿y si se cae este elemento?”.",
+   "ep": "n1",
+   "img": "aviso_n1.webp"
+  },
+  {
+   "t": "SENH, VVD y OPF: del diagnóstico a la acción",
+   "o": "Pasar de detectar problemas a recomendar controles.",
+   "ep": "accion",
+   "img": "aviso_accion.webp"
+  },
+  {
+   "t": "Modo estudio: STNET y análisis what-if",
+   "o": "Correr estudios sobre una foto del tiempo real sin tocar la operación.",
+   "ep": "estudio",
+   "img": "aviso_estudio.webp"
+  },
+  {
+   "t": "Cortocircuito y guías de operador (OPGUID)",
+   "o": "Conocer RTSCT/STSCT y crear instrucciones automáticas para el operador.",
+   "ep": "corto",
+   "img": "aviso_corto.webp"
+  },
+  {
+   "t": "Jefe de sección: cómo se gestiona esto",
+   "o": "Traducir lo técnico en una sección que funcione.",
+   "ep": "secuencia",
+   "img": "aviso_secuencia.webp"
+  },
+  {
+   "t": "Examen final y tu plan 30/60/90",
+   "o": "Medir lo aprendido y fijar el camino de los próximos 3 meses.",
+   "ep": "n1",
+   "img": "aviso_n1.webp"
+  }
+ ],
+ "preguntas": [
+  {
+   "q": "¿Qué aplicación arma la foto de la red en tiempo real?",
+   "ops": [
+    "RTNET",
+    "RTCA",
+    "VVD"
+   ],
+   "c": 0,
+   "e": "RTNET es el estimador de estado. Todo lo demás parte de su solución."
+  },
+  {
+   "q": "Falta reactivo en una barra. ¿Qué pasa ahí?",
+   "ops": [
+    "Sube la tensión",
+    "Baja la tensión",
+    "Nada"
+   ],
+   "c": 1,
+   "e": "La Q sostiene la tensión. Si falta, la tensión cae."
+  },
+  {
+   "q": "231 kV en una barra de 220 kV, ¿cuánto es en p.u.?",
+   "ops": [
+    "0,95",
+    "1,00",
+    "1,05"
+   ],
+   "c": 2,
+   "e": "231 ÷ 220 = 1,05 p.u."
+  },
+  {
+   "q": "¿Quién prueba “y si se cae esta línea”?",
+   "ops": [
+    "OPGUID",
+    "RTCA",
+    "NETMOM"
+   ],
+   "c": 1,
+   "e": "RTCA hace el análisis de contingencias en tiempo real."
+  },
+  {
+   "q": "Una barra de generación que regula tensión es tipo…",
+   "ops": [
+    "PQ",
+    "PV",
+    "Slack"
+   ],
+   "c": 1,
+   "e": "Se conocen P y V; el flujo calcula Q y el ángulo."
+  },
+  {
+   "q": "¿Qué equipo puede cortar un cortocircuito?",
+   "ops": [
+    "Seccionador",
+    "Interruptor",
+    "Descargador"
+   ],
+   "c": 1,
+   "e": "El interruptor (CB). El seccionador nunca se abre con corriente."
+  },
+  {
+   "q": "Abrís un interruptor en STNET. ¿Qué pasa en el campo?",
+   "ops": [
+    "Se abre",
+    "Se bloquea",
+    "Nada"
+   ],
+   "c": 2,
+   "e": "STNET trabaja sobre una copia. El campo no se entera."
+  },
+  {
+   "q": "¿Qué indica un chi-cuadrado sobre el umbral?",
+   "ops": [
+    "Datos malos",
+    "Sobrecarga",
+    "Isla nueva"
+   ],
+   "c": 0,
+   "e": "Los errores suman demasiado: hay al menos una medida mala."
+  },
+  {
+   "q": "¿Cuánto dura una vuelta típica de la secuencia?",
+   "ops": [
+    "5 segundos",
+    "5 minutos",
+    "1 hora"
+   ],
+   "c": 1,
+   "e": "RTNET, RTCA, RTSENH y VVD, en unos 5 minutos."
+  },
+  {
+   "q": "S = 100 MVA y P = 80 MW. ¿Cuánto vale Q?",
+   "ops": [
+    "20 MVAR",
+    "60 MVAR",
+    "180 MVAR"
+   ],
+   "c": 1,
+   "e": "Es un triángulo: √(100² − 80²) = 60."
+  },
+  {
+   "q": "¿Qué base de datos guarda el modelo de red?",
+   "ops": [
+    "NETMOM",
+    "SEQMTX",
+    "CTLMOM"
+   ],
+   "c": 0,
+   "e": "NETMOM guarda modelo y resultados. Cada aplicación tiene su copia."
+  },
+  {
+   "q": "Ves pocas violaciones y sospechás que faltan. ¿Qué revisás?",
+   "ops": [
+    "El AOR",
+    "El tap",
+    "La slack"
+   ],
+   "c": 0,
+   "e": "Sólo ves lo que está en tu área de responsabilidad."
+  },
+  {
+   "q": "¿Qué hace el procesador de topología?",
+   "ops": [
+    "Pronostica carga",
+    "Arma las barras",
+    "Mueve taps"
+   ],
+   "c": 1,
+   "e": "Une los nodos conectados por interruptores cerrados."
+  },
+  {
+   "q": "La Ybus es dispersa porque…",
+   "ops": [
+    "Hay errores",
+    "Falta modelo",
+    "Pocos vecinos"
+   ],
+   "c": 2,
+   "e": "Cada barra se conecta con muy pocas otras: casi todo es cero."
+  },
+  {
+   "q": "Newton no converge. ¿Qué NO hacés?",
+   "ops": [
+    "Ignorarlo",
+    "Revisar datos",
+    "Revisar carga"
+   ],
+   "c": 0,
+   "e": "Puede ser un dato malo o una red al límite. Las dos importan."
+  },
+  {
+   "q": "¿Quién propone mover generación para aliviar una línea?",
+   "ops": [
+    "RTSENH",
+    "RTNET",
+    "SCAPI"
+   ],
+   "c": 0,
+   "e": "RTSENH recomienda controles y planes."
+  },
+  {
+   "q": "Medida de 65 MW en un interruptor abierto. Es…",
+   "ops": [
+    "Normal",
+    "Imposible",
+    "Reactivo"
+   ],
+   "c": 1,
+   "e": "Falla la prueba de coherencia y se descarta."
+  },
+  {
+   "q": "¿Qué se rellena donde no hay medidores?",
+   "ops": [
+    "Ceros",
+    "Pseudo-medidas",
+    "Nada"
+   ],
+   "c": 1,
+   "e": "Vienen del pronóstico de carga y llevan poco peso."
+  },
+  {
+   "q": "Zbase en 220 kV con 100 MVA:",
+   "ops": [
+    "48,4 Ω",
+    "484 Ω",
+    "2.200 Ω"
+   ],
+   "c": 1,
+   "e": "220² ÷ 100 = 484 Ω."
+  },
+  {
+   "q": "¿Qué significa N-1?",
+   "ops": [
+    "Perder 1 y seguir",
+    "Un solo operador",
+    "1 % de error"
+   ],
+   "c": 0,
+   "e": "La red soporta la pérdida de cualquier elemento sin violar límites."
+  },
+  {
+   "q": "El screening de contingencias sirve para…",
+   "ops": [
+    "Ir más rápido",
+    "Medir tensión",
+    "Abrir líneas"
+   ],
+   "c": 0,
+   "e": "Descarta las inocuas; sólo las peligrosas pasan al cálculo completo."
+  },
+  {
+   "q": "Una acción que se hace antes de que falle algo es…",
+   "ops": [
+    "Correctiva",
+    "Preventiva",
+    "Remota"
+   ],
+   "c": 1,
+   "e": "Preventiva: actuás hoy. Correctiva: plan listo por si pasa."
+  },
+  {
+   "q": "¿Qué se necesita para calcular fallas monofásicas?",
+   "ops": [
+    "3 secuencias",
+    "Sólo la positiva",
+    "El AGC"
+   ],
+   "c": 0,
+   "e": "Positiva, negativa y cero. En e-terra, SEQMTX."
+  },
+  {
+   "q": "Habilitaste el flag OPGUID. ¿Y ahora?",
+   "ops": [
+    "Nada más",
+    "Llamar a GE",
+    "Reiniciar la app"
+   ],
+   "c": 2,
+   "e": "Hay que reiniciar la aplicación para que tome el cambio."
+  },
+  {
+   "q": "¿Qué se ajusta para que VVD baje pérdidas?",
+   "ops": [
+    "Frecuencia",
+    "Q y tensión",
+    "Protecciones"
+   ],
+   "c": 1,
+   "e": "Con capacitores, taps y tensiones de generadores."
+  },
+  {
+   "q": "En STNET, ¿qué corre después del flujo de potencia?",
+   "ops": [
+    "OPF",
+    "Despacho",
+    "RTNET"
+   ],
+   "c": 0,
+   "e": "Orden: ED, PF, OPF y CA."
+  },
+  {
+   "q": "“Replace with Estimator” hace que el valor…",
+   "ops": [
+    "Se borre",
+    "Sea el estimado",
+    "Se congele"
+   ],
+   "c": 1,
+   "e": "Y deja de ser entrada del estimador hasta que lo repongas."
+  },
+  {
+   "q": "¿Qué separa las barras adelante y atrás en ángulo?",
+   "ops": [
+    "Generar o consumir",
+    "El color",
+    "La edad"
+   ],
+   "c": 0,
+   "e": "La P viaja del ángulo mayor al menor: de generación a carga."
+  },
+  {
+   "q": "¿Cuál es el mejor indicador de salud de tu EMS?",
+   "ops": [
+    "Uso de CPU",
+    "% convergencia SE",
+    "N.º de usuarios"
+   ],
+   "c": 1,
+   "e": "Si el estimador no converge, nada de lo demás sirve."
+  },
+  {
+   "q": "Capacitor conectado con muy poca carga. Riesgo:",
+   "ops": [
+    "Tensión alta",
+    "Tensión baja",
+    "Apagón"
+   ],
+   "c": 0,
+   "e": "Sobra reactivo y la tensión sube."
+  }
+ ],
+ "datos": [
+  "La regla de oro: en una pantalla de análisis, abrir un interruptor no mueve nada en el campo.",
+  "Si RTNET no converge, RTCA, RTSENH y VVD no tienen de dónde partir. Mirá su estado antes que nada.",
+  "P viaja con los ángulos. Q sostiene las tensiones. Con esa frase entendés media sala de control.",
+  "Una línea que se dispara no pierde su potencia: se la pasa a las vecinas en un instante.",
+  "El estimador da menos peso a los medidores imprecisos: peso = 1 ÷ varianza.",
+  "En una barra de paso, lo que entra es igual a lo que sale. Es una medida perfecta y gratis.",
+  "Los seccionadores separan a la vista, pero no cortan corriente. Primero, siempre, el interruptor.",
+  "Un signo cambiado en una medida de MW suele ser un transformador de corriente al revés.",
+  "La Ybus casi toda es ceros. Gracias a eso, una red enorme se resuelve muy rápido.",
+  "Una OPGUID bien escrita es tu experiencia trabajando cuando no estás de turno.",
+  "Con poca carga, las líneas largas de 500 kV generan reactivo y la tensión sube.",
+  "Un modelo nuevo se prueba primero en estudio. Después, y sólo después, va a tiempo real.",
+  "La barra de referencia no tiene magia: fija el ángulo y cierra la cuenta de potencia.",
+  "El kV medido y el kV calculado casi iguales: buena señal. Muy distintos: hay algo para investigar."
+ ]
+}
