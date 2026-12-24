@@ -95,10 +95,10 @@ export function subestacion(raiz, { alAprender }) {
     pintarFicha();
   };
   chips.onclick = ev => { const b = ev.target.closest('[data-q]'); if (b) elegir(+b.dataset.q); };
-  let viva = true, ant = 0, corr = 1; const m4 = new T.Matrix4(), v3 = new T.Vector3(), CERO = new T.Matrix4().makeScale(0, 0, 0);
+  let viva = true, ant = 0, corr = 1, lento = 16, cuadros = 0, nivel = 0; const m4 = new T.Matrix4(), v3 = new T.Vector3(), CERO = new T.Matrix4().makeScale(0, 0, 0);
   const medir = () => { const w = cv.clientWidth, h = cv.clientHeight; if (!w) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }; const ro = new ResizeObserver(medir); ro.observe(cv); medir();
   function paso(ms) {
-    if (!viva) return; const dt = Math.min(.05, (ms - ant) / 1000 || 0); ant = ms; const k = 1 - Math.exp(-dt * 4); if (!tocado) obj.a += dt * .07;
+    if (!viva) return; const bruto = ms - ant; if (bruto > 0 && bruto < 2000 && !window.__quieto) { lento += (bruto - lento) * .06; if (++cuadros > 40 && lento > 38 && nivel < 3) { nivel++; cuadros = 0; if (nivel === 1) R.setPixelRatio(1); else if (nivel === 2) { sol.castShadow = false; } else R.setPixelRatio(.7); medir(); } } const dt = Math.min(.05, (ms - ant) / 1000 || 0); ant = ms; const k = 1 - Math.exp(-dt * 4); if (!tocado) obj.a += dt * .07;
     act.t.lerp(obj.t, k); act.r += (obj.r - act.r) * k; act.a += (obj.a - act.a) * k; act.e += (obj.e - act.e) * k;
     const subir = ficha.hidden ? 0 : act.r * .22; cam.position.set(act.t.x + Math.sin(act.a) * Math.cos(act.e) * -act.r, act.t.y + Math.sin(act.e) * act.r, act.t.z - Math.cos(act.a) * Math.cos(act.e) * act.r); cam.position.y = Math.max(.7, cam.position.y); v3.copy(act.t); v3.y -= subir; cam.lookAt(v3);
     for (const id of ['secl', 'secb']) { const ob = est[id] ? 0 : 1.45; if (!(arcoT > 0 && arcoEn === id)) ang[id] += (ob - ang[id]) * k; brazos[id].forEach(([b, s]) => { b.rotation.y = ang[id] * s; }); }
