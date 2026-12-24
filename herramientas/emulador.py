@@ -33,7 +33,7 @@ ok('granted=true' in re.search(r'POST_NOTIFICATIONS.*', sh(f'dumpsys package {PK
 al = sh('dumpsys alarm'); ok(al.count(f'tag=*walarm*:aviso') >= 3 or al.count(f'{PK}/.AlarmaReceiver') >= 3, 'tres alarmas programadas'); open('salida/alarmas.txt', 'w').write('\n'.join(l for l in al.splitlines() if 'nanduti' in l)[:6000])
 toca('Videos'); time.sleep(2); foto('05_videos'); toca('.*Los ojos y las manos.*'); time.sleep(9); foto('06_video'); sh('input keyevent 4'); time.sleep(1)
 toca('Red'); toca('Entrar a la sala de control'); time.sleep(2); foto('07_red'); toca('Correr RTCA'); foto('08_rtca'); sh('input keyevent 4')
-toca('3D'); time.sleep(12); foto('09_3d'); toca('Interruptor'); time.sleep(5); foto('10_3d_interruptor')
+toca('3D'); time.sleep(12); foto('09_3d'); toca('Descargador'); time.sleep(5); foto('10_3d_equipo')
 sh('input keyevent 3'); time.sleep(1)
 zona = sh('getprop persist.sys.timezone').strip()
 for hora, nom, titulo in (('0614', 'manana', r'D[ií]a \d+ ·|Repaso ·'), ('1229', 'mediodia', 'Pregunta relámpago'), ('2029', 'noche', '5 minutos y no se corta|Hoy tejiste')):
@@ -41,7 +41,7 @@ for hora, nom, titulo in (('0614', 'manana', r'D[ií]a \d+ ·|Repaso ·'), ('122
     d = avisos(); ok(bool(re.search(titulo, d)), f'el aviso de la {nom} sale solo a su hora ({sh("date").strip()})')
     sh('cmd statusbar expand-notifications'); time.sleep(3); foto('11_aviso_' + nom)
     if nom == 'mediodia':
-        x = ui(); bot = [b for b in re.findall(r' text="([^"]+)"[^>]*class="android.widget.Button"', x)]; print('botones', bot)
+        x = ui(); bot = [b for b in re.findall(r' text="([^"]+)"[^>]*class="android.widget.Button"', x) if b not in ('Manage', 'Clear all')]; print('botones', bot)
         if bot: toca(re.escape(bot[0])); time.sleep(2); foto('12_respuesta'); ok(bool(re.search('Correcto|Casi', avisos())), 'responder desde la notificación')
         else: ok(False, 'la pregunta muestra sus botones')
     sh('cmd statusbar collapse'); time.sleep(1)

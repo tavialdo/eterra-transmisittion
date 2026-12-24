@@ -16,7 +16,7 @@ export function simulador(raiz, { mision = null, gano, volver }) {
   raiz.innerHTML = `<div class="sim">
    <div class="simtop">${M ? `<div class="mis"><b>${M.n}</b><p>${M.txt}</p><div class="fila"><button class="mini" data-s="pista">Pista</button><button class="mini" data-s="salir">Otras misiones</button></div><p class="pista" hidden>${M.pista}</p></div>` : `<div class="fila sep"><div><h1>Sala de control</h1><p class="sua">Red ficticia, cálculos reales. Tocá cualquier elemento.</p></div><button class="mini" data-s="salir">Misiones</button></div>`}</div>
    <div class="estado" aria-live="polite"></div>
-   <svg viewBox="0 0 400 510" class="mapa" role="group" aria-label="Mapa de la red"></svg>
+   <svg viewBox="16 20 374 482" class="mapa" role="group" aria-label="Mapa de la red"></svg>
    <div class="simbar"><label>Carga del sistema <output></output><input type="range" min="50" max="150" step="5" aria-label="Carga del sistema en porcentaje"></label>
    <div class="fila"><button class="btn" data-s="rtnet">Correr RTNET</button><button class="btn" data-s="rtca">Correr RTCA</button><button class="btn2" data-s="reset">Reiniciar</button></div></div>
    <div class="hoja" hidden></div></div>`;

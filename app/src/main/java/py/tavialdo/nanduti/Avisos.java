@@ -177,6 +177,9 @@ final class Avisos {
     }
 
     private static void lanzar(Context c, int id, Notification.Builder n) {
-        c.getSystemService(NotificationManager.class).notify(id, n.build());
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        // Un solo aviso a la vez: si Android los agrupa, esconde los botones para responder
+        for (int otro = 1; otro <= TIPOS.length; otro++) if (otro != id) nm.cancel(otro);
+        nm.notify(id, n.build());
     }
 }

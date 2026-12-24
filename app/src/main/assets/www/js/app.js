@@ -75,7 +75,7 @@ function paso(i, p) { const d = DIAS[i]; if (p === 'v') ver(d.ep, i); else if (p
 const V = {
   inicio() {
     let pag = 0, sug = Math.max(0, Math.min(14, dia0(hoyISO()) - dia0('2026-12-17'))); const ps = [
-      () => `<canvas class="tela" aria-hidden="true"></canvas><h1>Tejé tu dominio de e-terra</h1><p>El ñandutí es una red de hilos. Una red eléctrica también. En 15 días vas a tejer la tuya, con videos, un simulador y una subestación en 3D.</p><button class="btn" data-n>Empezar</button>`,
+      () => `<canvas class="tela" aria-hidden="true"></canvas><h1>Tejé tu dominio de <span style="white-space:nowrap">e-terra</span></h1><p>El ñandutí es una red de hilos. Una red eléctrica también. En 15 días vas a tejer la tuya, con videos, un simulador y una subestación en 3D.</p><button class="btn" data-n>Empezar</button>`,
       () => `<h1>¿Por qué día vas?</h1><p>Si ya avanzaste con tu plan, seguí desde ahí. Lo podés cambiar después.</p><div class="diasg">${DIAS.map((_, i) => `<button data-d="${i}" class="${i === sug ? 'on' : ''}" aria-pressed="${i === sug}">${i + 1}</button>`).join('')}</div><p>${DIAS[sug].t}</p><button class="btn" data-n>Seguir en el día ${sug + 1}</button>`,
       () => `<h1>Tres avisos por día</h1><p>A las 6:15, tu lección. A las 12:30, una pregunta que respondés desde la notificación. A las 20:30, un empujón corto.</p><button class="btn" data-n="si">Activar avisos</button><button class="btn2" data-n="no">Ahora no</button>`];
     const pinta = () => { v.innerHTML = `<div class="onb">${ps[pag]()}</div>`; const c = v.querySelector('canvas'); if (c) limpiar = tejido(c, { todo: true }); }; pinta();
