@@ -18,6 +18,7 @@ def toca(txt, intentos=8, falla=True):
             if re.fullmatch(txt, t, re.I) or re.fullmatch(txt, d, re.I):
                 a = list(map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n).groups()))
                 if a[2] > a[0] and a[3] > a[1]: sh(f'input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}'); time.sleep(1.5); return True
+        if 'responding' in ui(): sh('am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS'); sh('input keyevent 4')
         time.sleep(1.5)
     if falla: ok(False, 'no aparece: ' + txt)
     return False
@@ -26,7 +27,7 @@ def ok(c, m):
     if not c: fallas.append(m)
 def avisos(): return sh('dumpsys notification --noredact')
 print(adb('install', '-r', 'salida/app-debug.apk', t=240)); adb('logcat', '-c'); adb('root'); time.sleep(4); adb('wait-for-device')
-sh('settings put global auto_time 0'); sh('settings put global stay_on_while_plugged_in 3'); sh('input keyevent 82')
+sh('settings put global hide_error_dialogs 1'); time.sleep(25); toca('Wait', 2, False); sh('settings put global auto_time 0'); sh('settings put global stay_on_while_plugged_in 3'); sh('input keyevent 82')
 sh(f'am start -W -n {PK}/.MainActivity'); time.sleep(9); foto('01_inicio')
 toca('Empezar'); toca(r'Seguir en el día \d+'); foto('02_avisos'); toca('Activar avisos'); time.sleep(1); foto('03_permiso'); toca('Allow|Permitir'); time.sleep(3); foto('04_hoy')
 ok('granted=true' in re.search(r'POST_NOTIFICATIONS.*', sh(f'dumpsys package {PK}')[::1].split('runtime permissions')[-1] or 'x').group(0), 'permiso de avisos concedido')
